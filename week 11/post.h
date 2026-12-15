@@ -14,8 +14,8 @@ class Post{
         Post(std::string content, int postID);
         void addLike();
         void addComment(std::string username, std::string comment);
-        void viewPost();
-        int getID();
+        void viewPost() const;
+        int getID() const;
 };
 
 #endif
