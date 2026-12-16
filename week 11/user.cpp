@@ -15,7 +15,7 @@ void User::setUsername(std::string username){
     this->username = username;
 }
 
-std::string User::getUsername(){
+std::string User::getUsername() const{
     return username;
 }
 
@@ -23,7 +23,7 @@ int User::getUserID(){
     return userID;
 }
 
-std::string User::getBio(){
+std::string User::getBio() const{
     return bio;
 }
 
