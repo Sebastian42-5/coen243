@@ -12,9 +12,9 @@ class User{
         std::vector<Post> posts;
     public:
         User(std::string username, int userID, std::string bio);
-        std::string getUsername();
+        std::string getUsername() const;
         int getUserID();
-        std::string getBio();
+        std::string getBio() const;
         void setUsername(std::string username);
         void createPost(std::string username, std::string content);
         std::vector<Post>& getPosts();

@@ -19,7 +19,8 @@ void Post::addComment(std::string username, std::string comment){
     comments.push_back(fullComment);
 }
 
-void Post::viewPost(){
+
+void Post::viewPost() const {
     std::cout << "-POST ID: " << postID << std::endl;
     std::cout << "\tContent: " << content << std::endl;
     std::cout << "\tLikes: " << likes << std::endl;
@@ -29,6 +30,6 @@ void Post::viewPost(){
     }
 }
 
-int Post::getID(){
+int Post::getID() const{
     return postID;
 }

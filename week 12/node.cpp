@@ -23,6 +23,19 @@ Node* Node::getNextPtr() const{
     return link;
 }
 
+Node* addAtTheBeginning(Node* &head, int newData){
+    Node* newNode = new Node(newData);
+    newNode->setNextPtr(head);
+    head = newNode;
+    return head;
+}
+
+void insertNode(Node* &leftNode, Node* &rightNode, int newData){
+    Node* newNode = new Node(newData);
+    leftNode->setNextPtr(newNode);
+    newNode->setNextPtr(rightNode);
+}
+
 // when you set the link of the next value to a pointer nullptr, you disconnect it from the linked list and then you can delete it 
 
 // p = p->getNextPtr();
@@ -40,14 +53,12 @@ int main(){
     q->setNextPtr(r);
     r->setNextPtr(s);
 
-    Node* temp = p;
-
     p->setNextPtr(r);
     q->setNextPtr(nullptr);  
 
-    Node* t = new Node(10);
-    r->setNextPtr(t);
-    t->setNextPtr(s);
+    insertNode(r, s, 10);
+
+    Node* temp = addAtTheBeginning(p, 12);
 
     while(temp != nullptr){
         std::cout << temp->getData() << std::endl;
@@ -56,3 +67,4 @@ int main(){
 }
 
 // linked lists need extra space in the memory for links
+// .what() gives you what error got caught 
