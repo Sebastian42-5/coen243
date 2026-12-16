@@ -30,11 +30,25 @@ Node* addAtTheBeginning(Node* &head, int newData){
     return head;
 }
 
+void addAtTheEnd(Node* &head, int newData){
+    Node* newNode = new Node(newData);
+    Node* temp = head;
+    while(temp != nullptr){
+        if(temp->getNextPtr() == nullptr){
+            temp->setNextPtr(newNode);
+            newNode->setNextPtr(nullptr);
+        }
+        temp = temp->getNextPtr();
+    }
+
+}
+
 void insertNode(Node* &leftNode, Node* &rightNode, int newData){
     Node* newNode = new Node(newData);
     leftNode->setNextPtr(newNode);
     newNode->setNextPtr(rightNode);
 }
+
 
 // when you set the link of the next value to a pointer nullptr, you disconnect it from the linked list and then you can delete it 
 
@@ -53,10 +67,12 @@ int main(){
     q->setNextPtr(r);
     r->setNextPtr(s);
 
-    p->setNextPtr(r);
-    q->setNextPtr(nullptr);  
+    addAtTheEnd(p, 9);
 
-    insertNode(r, s, 10);
+    // p->setNextPtr(r);
+    // q->setNextPtr(nullptr);  
+
+    // insertNode(r, s, 10);
 
     Node* temp = addAtTheBeginning(p, 12);
 
